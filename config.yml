@@ -1,0 +1,133 @@
+mqtt:
+  enabled: false
+
+go2rtc:
+  streams:
+    moveit1_main:
+      - rtsp://REMOVED:REMOVED@192.168.1.30:554/h264Preview_01_main
+    moveit1_sub:
+      - rtsp://REMOVED:REMOVED@192.168.1.30:554/h264Preview_01_sub
+
+    round1_main:
+      - rtsp://REMOVED:REMOVED@192.168.1.31:554/h264Preview_01_main
+    round1_sub:
+      - rtsp://REMOVED:REMOVED@192.168.1.31:554/h264Preview_01_sub
+
+    round2_main:
+      - rtsp://REMOVED:REMOVED@192.168.1.32:554/h264Preview_01_main
+    round2_sub:
+      - rtsp://REMOVED:REMOVED@192.168.1.32:554/h264Preview_01_sub
+
+ffmpeg:
+  input_args: preset-rtsp-generic
+
+detectors:
+  cpu1:
+    type: cpu
+    num_threads: 3
+
+objects:
+  track:
+    - person
+    - dog
+    - cat
+
+cameras:
+  moveit1:
+    enabled: true
+
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/moveit1_main
+          roles:
+            - record
+
+        - path: rtsp://127.0.0.1:8554/moveit1_sub
+          roles:
+            - detect
+
+    detect:
+      fps: 5
+
+  round1:
+    enabled: true
+
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/round1_main
+          roles:
+            - record
+
+        - path: rtsp://127.0.0.1:8554/round1_sub
+          roles:
+            - detect
+
+    detect:
+      fps: 5
+
+  round2:
+    enabled: true
+
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/round2_main
+          roles:
+            - record
+
+        - path: rtsp://127.0.0.1:8554/round2_sub
+          roles:
+            - detect
+
+    detect:
+      fps: 5
+
+record:
+  enabled: true
+
+  alerts:
+    retain:
+      days: 4
+
+      mode: all
+  detections:
+    retain:
+      days: 4
+
+      mode: all
+  continuous:
+    days: 2
+  motion:
+    days: 4
+  preview:
+    quality: high
+snapshots:
+  enabled: true
+
+  retain:
+    default: 4
+
+  timestamp: true
+  bounding_box: false
+  quality: 71
+review:
+  alerts:
+    labels:
+      - person
+      - dog
+      - cat
+
+  detections:
+    labels:
+      - cat
+      - dog
+      - person
+  genai:
+    enabled: true
+    detections: true
+    image_source: recordings
+live:
+  quality: 25
+
+version: 0.18-0
+detect:
+  enabled: tru

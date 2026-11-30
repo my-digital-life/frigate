@@ -3,7 +3,7 @@
 
 /home/server/frigate
   
-nano docker-compose.yml
+nano docker-compose.yml  
 nano config/config.yml
 
 

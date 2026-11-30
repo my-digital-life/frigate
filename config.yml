@@ -4,19 +4,19 @@ mqtt:
 go2rtc:
   streams:
     moveit1_main:
-      - rtsp://REMOVED:REMOVED@192.168.1.30:554/h264Preview_01_main
+      - rtsp://USERNAME:PASSWORD@192.168.1.30:554/h264Preview_01_main
     moveit1_sub:
-      - rtsp://REMOVED:REMOVED@192.168.1.30:554/h264Preview_01_sub
+      - rtsp://USERNAME:PASSWORD@192.168.1.30:554/h264Preview_01_sub
 
     round1_main:
-      - rtsp://REMOVED:REMOVED@192.168.1.31:554/h264Preview_01_main
+      - rtsp://USERNAME:PASSWORD@192.168.1.31:554/h264Preview_01_main
     round1_sub:
-      - rtsp://REMOVED:REMOVED@192.168.1.31:554/h264Preview_01_sub
+      - rtsp://USERNAME:PASSWORD@192.168.1.31:554/h264Preview_01_sub
 
     round2_main:
-      - rtsp://REMOVED:REMOVED@192.168.1.32:554/h264Preview_01_main
+      - rtsp://USERNAME:PASSWORD@192.168.1.32:554/h264Preview_01_main
     round2_sub:
-      - rtsp://REMOVED:REMOVED@192.168.1.32:554/h264Preview_01_sub
+      - rtsp://USERNAME:PASSWORD@192.168.1.32:554/h264Preview_01_sub
 
 ffmpeg:
   input_args: preset-rtsp-generic
@@ -130,4 +130,4 @@ live:
 
 version: 0.18-0
 detect:
-  enabled: tru
+  enabled: true

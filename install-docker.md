@@ -55,7 +55,7 @@ sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 ## Install Docker Engine
 
 ```bash
-sudo apt install -y \
+sudo apt update && sudo apt install -y \
     docker-ce \
     docker-ce-cli \
     containerd.io \

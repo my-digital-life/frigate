@@ -14,9 +14,7 @@ Reconnect after the reboot.
 
 ## Install Docker Prerequisites
 
-```
-## probably already installed not needed
-```
+### probably already installed not needed
 
 ```bash
 sudo apt install -y \

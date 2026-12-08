@@ -78,17 +78,7 @@ sudo docker run hello-world
 
 ```bash
 sudo usermod -aG docker $USER
-```
-
-Reboot:
-
-```bash
-sudo reboot
-```
-
-Verify:
-
-```bash
+newgrp docker
 docker ps
 ```
 

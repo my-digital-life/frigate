@@ -1,4 +1,5 @@
 cat docker-compose.yml
+EDIT frigate password
 services:
   frigate:
     container_name: frigate

@@ -1,4 +1,5 @@
 cat /srv/storage/frigate/config/config.yml
+EDIT camera password
 mqtt:
   enabled: false
 

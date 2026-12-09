@@ -1,23 +1,29 @@
+cat docker-compose.yml
 services:
   frigate:
     container_name: frigate
     privileged: true
     restart: unless-stopped
     image: ghcr.io/blakeblackshear/frigate:stable
+
     shm_size: "2gb"
 
+    devices:
+      - /dev/dri:/dev/dri
+
     volumes:
-      - ./config:/config
-      - /srv/storage/frigate:/media/frigate
+      - /srv/storage/frigate/config:/config
+      - /srv/storage/frigate/storage:/media/frigate
       - /etc/localtime:/etc/localtime:ro
 
     tmpfs:
       - /tmp/cache:size=1000M
 
     ports:
-      - "5000:5000"      # Web UI
-      - "8554:8554"      # RTSP feeds
-      - "8555:8555/tcp"  # WebRTC
-      - "8555:8555/udp"  # WebRTC
+      - "5000:5000"
+      - "8554:8554"
+      - "8555:8555/tcp"
+      - "8555:8555/udp"
+
     environment:
-      - FRIGATE_RTSP_PASSWORD=n
+      FRIGATE_RTSP_PASSWORD: "PASSWORD"

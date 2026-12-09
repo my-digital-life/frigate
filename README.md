@@ -3,8 +3,8 @@
 
 /home/server/frigate
   
-nano docker-compose.yml  
-nano config/config.yml
+nano docker-compose.yml  EDIT PASS
+nano config/config.yml   EDIT PASS
 
 
 cat /etc/os-release
